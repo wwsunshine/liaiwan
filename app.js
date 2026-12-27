@@ -192,11 +192,33 @@
     };
   }
 
-  async function fetchPublishedGames() {
-    const res = await fetch(GITHUB_CONFIG.gamesPath, { cache: 'no-store' });
+  async function fetchGamesJson(src) {
+    const res = await fetch(src + (src.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('GAMES_HTTP_' + res.status);
     const rows = await res.json();
     if (!Array.isArray(rows)) throw new Error('GAMES_BAD_DATA');
+    return rows;
+  }
+
+  async function fetchPublishedGames() {
+    const sources = [
+      GITHUB_CONFIG.gamesPath,
+      'https://raw.githubusercontent.com/' + GITHUB_CONFIG.owner + '/' + GITHUB_CONFIG.repo + '/' + GITHUB_CONFIG.branch + '/data/games.json',
+      'https://cdn.jsdelivr.net/gh/' + GITHUB_CONFIG.owner + '/' + GITHUB_CONFIG.repo + '@' + GITHUB_CONFIG.branch + '/data/games.json'
+    ];
+    let lastErr = null;
+    let rows = null;
+    for (const src of sources) {
+      for (let attempt = 0; attempt < 2 && !rows; attempt += 1) {
+        try {
+          rows = await fetchGamesJson(src);
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      if (rows) break;
+    }
+    if (!rows) throw lastErr || new Error('GAMES_LOAD_FAILED');
     return rows
       .map(mapGameRow)
       .filter((game) => game.status === 'published' && game.name && game.intro && normalizeUrl(game.url).ok);
