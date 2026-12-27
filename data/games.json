@@ -70,5 +70,101 @@
     "source": "user",
     "status": "published",
     "created_at": "2026-12-27T03:57:13.545502+08:00"
+  },
+  {
+    "id": 16,
+    "name": "爱玩空间",
+    "intro": "街机、红白机、J2ME、Flash 经典游戏合集，手机电脑打开浏览器就能玩，还能联机。",
+    "url": "https://game.52python.cn/",
+    "big_screen": false,
+    "icon": "generic",
+    "tone": "tone-peach",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T09:10:00+08:00"
+  },
+  {
+    "id": 17,
+    "name": "理想消消乐 · 星光乐园",
+    "intro": "星光乐园主题的消消乐，按住预览、松手消除，一关关闯下去。",
+    "url": "https://dafeilaoshi666.github.io/lxxxl/",
+    "big_screen": false,
+    "icon": "generic",
+    "tone": "tone-pink",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T09:09:00+08:00"
+  },
+  {
+    "id": 18,
+    "name": "雪团奇袭",
+    "intro": "和四只毛绒雪团一起把外星来客送回星空，三十道国风机关，单屏或双屏一起玩。",
+    "url": "https://livis.shop/snowball/",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-sky",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T09:08:00+08:00"
+  },
+  {
+    "id": 19,
+    "name": "一路有你 · 星愿圣诞树",
+    "intro": "旋转的星愿圣诞树，轻点树身星光汇成爱心，还能切换跨年烟花与生日祝福。",
+    "url": "https://wwsunshine.github.io/yilu/3/",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-blue",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T09:07:00+08:00"
+  },
+  {
+    "id": 20,
+    "name": "一路有你 · 冬夜",
+    "intro": "看雪、点亮圣诞树，和身边的人一起倒数跨年，支持双屏中控与副驾。",
+    "url": "https://wwsunshine.github.io/yilu/",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-lime",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T09:06:00+08:00"
+  },
+  {
+    "id": 21,
+    "name": "圣诞树 · 九款冬日风景",
+    "intro": "九款互动圣诞树任你挑，八款单屏加一组双屏圣诞，点亮整片夜空。",
+    "url": "https://livis.shop/christmas/",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-peach",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T09:05:00+08:00"
+  },
+  {
+    "id": 22,
+    "name": "星河粒子圣诞树",
+    "intro": "八万多颗星河粒子织成的 3D 圣诞树，可换主题、写祝福、放烟花，还能手势互动。",
+    "url": "https://wwsunshine.github.io/galaxy-christmas-tree/",
+    "big_screen": false,
+    "icon": "generic",
+    "tone": "tone-yellow",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T09:04:00+08:00"
+  },
+  {
+    "id": 23,
+    "name": "高速省钱比价",
+    "intro": "输入起点终点，自动比对沿途收费站上下口组合，找出最省钱、综合最优的路线。",
+    "url": "https://wwsunshine.github.io/amap-toll/",
+    "big_screen": false,
+    "icon": "generic",
+    "tone": "tone-blue",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T09:03:00+08:00"
   }
 ]
