@@ -874,6 +874,11 @@ a {
   stroke-width: 2;
 }
 
+.badge-platform {
+  background: #EAF2FF;
+  color: #1B4FA8;
+}
+
 .badge-big {
   background: var(--accent-soft);
   color: var(--accent-strong);

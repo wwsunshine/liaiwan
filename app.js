@@ -59,6 +59,7 @@
     emptyAction: $('#emptyAction'),
     resultCount: $('#resultCount'),
     filterAllCount: $('#filterAllCount'),
+    filterPlatformCount: $('#filterPlatformCount'),
     filterBigCount: $('#filterBigCount'),
     heroCount: $('#heroCount'),
     heroBigCount: $('#heroBigCount'),
@@ -182,6 +183,7 @@
       intro: String(row.intro || '').trim(),
       url: checked.ok ? checked.url : '',
       bigScreen: Boolean(row.big_screen),
+      category: row.category === 'platform' ? 'platform' : '',
       icon: Object.prototype.hasOwnProperty.call(ICONS, row.icon) ? row.icon : 'generic',
       tone: TONES.includes(row.tone) ? row.tone : TONES[0],
       source: row.source === 'seed' ? 'seed' : 'user',
@@ -231,6 +233,7 @@
       .filter((game) => {
         if (game.status !== 'published') return false;
         if (state.filter === 'bigscreen' && !game.bigScreen) return false;
+        if (state.filter === 'platform' && game.category !== 'platform') return false;
         if (!query) return true;
         const haystack = [game.name, game.intro, prettyUrl(game.url), game.url].join('\n').toLowerCase();
         return haystack.includes(query);
@@ -245,6 +248,9 @@
     const tone = TONES.includes(game.tone) ? game.tone : TONES[0];
     const flags = [];
 
+    if (game.category === 'platform') {
+      flags.push('<span class="badge badge-platform">平台</span>');
+    }
     if (game.bigScreen) {
       flags.push('<span class="badge badge-big">' + UI_ICON.monitor + '支持大连屏</span>');
     }
@@ -301,11 +307,13 @@
   function render() {
     const total = state.games.length;
     const bigCount = state.games.filter((game) => game.bigScreen && game.status === 'published').length;
+    const platformCount = state.games.filter((game) => game.category === 'platform' && game.status === 'published').length;
     const cold = (state.loading || state.loadError) && !total;
 
     els.heroCount.textContent = cold ? '—' : total;
     els.heroBigCount.textContent = cold ? '—' : bigCount;
     els.filterAllCount.textContent = cold ? '…' : total;
+    els.filterPlatformCount.textContent = cold ? '…' : platformCount;
     els.filterBigCount.textContent = cold ? '…' : bigCount;
 
     els.filterButtons.forEach((button) => {
@@ -614,6 +622,7 @@
     const live = game.status === 'published';
     const confirming = pendingDeleteId === game.id;
     const pills = '<span class="admin-pill ' + (live ? 'is-live' : 'is-off') + '">' + (live ? '已上架' : '已下架') + '</span>' +
+      (game.category === 'platform' ? '<span class="badge badge-platform">平台</span>' : '') +
       (game.bigScreen ? '<span class="badge badge-big">支持大连屏</span>' : '') +
       '<span class="admin-source">' + (game.source === 'seed' ? '示例游戏' : '玩家投稿') + '</span>';
     const actions = confirming
@@ -669,6 +678,7 @@
       intro: game.intro,
       url: game.url,
       big_screen: Boolean(game.bigScreen),
+      category: game.category === 'platform' ? 'platform' : '',
       icon: game.icon,
       tone: game.tone,
       source: game.source === 'seed' ? 'seed' : 'user',
@@ -933,7 +943,7 @@
       const filterButton = event.target.closest('[data-filter]');
       if (filterButton) {
         const next = filterButton.dataset.filter;
-        if (next === 'all' || next === 'bigscreen') {
+        if (next === 'all' || next === 'platform' || next === 'bigscreen') {
           state.filter = next;
           render();
         }
