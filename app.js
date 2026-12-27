@@ -83,6 +83,14 @@
     shareBtn: $('#shareSiteBtn')
   };
 
+  const PAD_TIP_KEY = 'wanhuier.padTip.v1';
+  const padEls = {
+    modal: $('#padModal'),
+    sheet: $('#padModal .sheet'),
+    banner: $('#padBanner')
+  };
+  let padLastFocused = null;
+
   const adminEls = {
     modal: $('#adminModal'),
     sheet: $('#adminModal .admin-sheet'),
@@ -462,10 +470,55 @@
   function closeModal() {
     if (els.modal.hidden) return;
     els.modal.hidden = true;
-    if (adminEls.modal.hidden) document.body.classList.remove('modal-open');
+    if (adminEls.modal.hidden && padEls.modal.hidden) document.body.classList.remove('modal-open');
     const target = lastFocused;
     lastFocused = null;
     if (target && document.contains(target)) target.focus({ preventScroll: true });
+  }
+
+  function openPad() {
+    if (!padEls.modal || !padEls.modal.hidden) return;
+    if (!els.modal.hidden) closeModal();
+    if (!adminEls.modal.hidden) closeAdmin();
+    window.clearTimeout(toastTimer);
+    els.toast.classList.remove('is-show');
+    padLastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    padEls.modal.hidden = false;
+    document.body.classList.add('modal-open');
+    const closeBtn = padEls.modal.querySelector('.icon-btn[data-close-pad]') || padEls.modal.querySelector('[data-close-pad]');
+    window.requestAnimationFrame(() => {
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    });
+  }
+
+  function closePad() {
+    if (!padEls.modal || padEls.modal.hidden) return;
+    padEls.modal.hidden = true;
+    if (els.modal.hidden && adminEls.modal.hidden) document.body.classList.remove('modal-open');
+    const target = padLastFocused;
+    padLastFocused = null;
+    if (target && document.contains(target)) target.focus({ preventScroll: true });
+  }
+
+  function dismissPadBanner() {
+    if (!padEls.banner) return;
+    padEls.banner.hidden = true;
+    try {
+      window.localStorage.setItem(PAD_TIP_KEY, '1');
+    } catch (err) {
+      /* 隐私模式下忽略 */
+    }
+  }
+
+  function initPadTip() {
+    if (!padEls.banner) return;
+    let dismissed = false;
+    try {
+      dismissed = window.localStorage.getItem(PAD_TIP_KEY) === '1';
+    } catch (err) {
+      dismissed = false;
+    }
+    padEls.banner.hidden = dismissed;
   }
 
   function showToast(message, type) {
@@ -591,7 +644,7 @@
     pendingDeleteId = null;
     adminBusy = false;
     document.body.classList.remove('admin-open');
-    if (els.modal.hidden) document.body.classList.remove('modal-open');
+    if (els.modal.hidden && padEls.modal.hidden) document.body.classList.remove('modal-open');
     const target = adminLastFocused;
     adminLastFocused = null;
     if (target && document.contains(target)) target.focus({ preventScroll: true });
@@ -940,6 +993,21 @@
 
   function bindEvents() {
     document.addEventListener('click', (event) => {
+      if (event.target.closest('[data-open-pad]')) {
+        openPad();
+        return;
+      }
+
+      if (event.target.closest('[data-close-pad]')) {
+        closePad();
+        return;
+      }
+
+      if (event.target.closest('[data-dismiss-pad]')) {
+        dismissPadBanner();
+        return;
+      }
+
       const opener = event.target.closest('[data-open-submit]');
       if (opener) {
         openModal();
@@ -1031,6 +1099,7 @@
   }
 
   function getOpenDialog() {
+    if (padEls.modal && !padEls.modal.hidden) return { sheet: padEls.sheet, close: closePad };
     if (!adminEls.modal.hidden) return { sheet: adminEls.sheet, close: closeAdmin };
     if (!els.modal.hidden) return { sheet: els.sheet, close: closeModal };
     return null;
@@ -1069,6 +1138,7 @@
   function init() {
     bindEvents();
     updateCounters();
+    initPadTip();
     loadGames();
     if (window.location.hash === '#admin') openAdmin();
   }

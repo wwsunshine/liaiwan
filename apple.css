@@ -2719,3 +2719,198 @@ body.admin-open .toast {
 
 
 
+
+
+/* Gamepad connect tip */
+.pad-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-strong);
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.pad-chip:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft-2);
+}
+
+.pad-chip .ico {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+.pad-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 12px 12px 12px 16px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-soft-2);
+  border-radius: 16px;
+}
+
+.pad-banner-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.pad-banner-text strong {
+  font-weight: 700;
+}
+
+.pad-banner-btn {
+  flex: none;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s var(--ease);
+}
+
+.pad-banner-btn:hover {
+  background: var(--accent-strong);
+}
+
+.pad-banner-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.pad-banner-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text);
+}
+
+.pad-banner-close .ico {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.2;
+}
+
+.pad-steps {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pad-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border-radius: 14px;
+}
+
+.pad-step-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pad-step-body {
+  min-width: 0;
+}
+
+.pad-step-title {
+  margin: 0 0 2px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pad-step-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.pad-step-desc code,
+.pad-note code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+
+.pad-note {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  background: var(--gold-soft);
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--gold-text);
+}
+
+.pad-tips {
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+
+.pad-source {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+@media (max-width: 680px) {
+  .pad-chip {
+    height: 36px;
+    padding: 0 12px;
+  }
+
+  .pad-banner {
+    flex-wrap: wrap;
+  }
+
+  .pad-banner-text {
+    flex: 1 1 100%;
+  }
+}

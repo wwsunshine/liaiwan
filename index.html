@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://wwsunshine.github.io/liaiwan/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23047568'/%3E%3Cpath d='M25 17.5 45 32 25 46.5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="apple.css?v=20261227-4">
+  <link rel="stylesheet" href="apple.css?v=20261227-5">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
@@ -28,6 +28,7 @@
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.1 1.1"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.1-1.1"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7.5 10.2v3.6M5.7 12h3.6"/><circle cx="15.4" cy="10.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.2" r="1.05" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2c.8 5.5 4.5 9.2 10 10-5.5.8-9.2 4.5-10 10-.8-5.5-4.5-9.2-10-10 5.5-.8 9.2-4.5 10-10Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
@@ -170,6 +171,15 @@
           <button class="chip" type="button" data-filter="platform" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>平台<span class="chip-count" id="filterPlatformCount">…</span></button>
           <button class="chip" type="button" data-filter="bigscreen" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg>支持大连屏<span class="chip-count" id="filterBigCount">…</span></button>
         </div>
+        <button class="pad-chip" type="button" data-open-pad aria-haspopup="dialog">
+          <svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>手柄怎么连
+        </button>
+      </div>
+
+      <div class="pad-banner" id="padBanner" hidden>
+        <p class="pad-banner-text"><strong>想用手柄玩？</strong>理想原装手柄 3 步就能连上车机，连好就能玩下面的街机站。</p>
+        <button class="pad-banner-btn" type="button" data-open-pad>看步骤</button>
+        <button class="pad-banner-close" type="button" data-dismiss-pad aria-label="不再提示手柄连接说明"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
 
       <div class="game-grid" id="gameGrid"></div>
@@ -365,11 +375,61 @@
       </div>
     </section>
   </div>
+  <div class="modal-backdrop" id="padModal" hidden>
+    <div class="modal-scrim" data-close-pad></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="padTitle" aria-describedby="padDesc">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <header class="sheet-head">
+        <div class="sheet-topline">
+          <span class="sheet-kicker"><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>GAMEPAD · 手柄连接</span>
+          <button class="icon-btn" type="button" data-close-pad aria-label="关闭手柄连接说明">
+            <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <h2 class="sheet-title" id="padTitle">手柄 3 步连上车机</h2>
+        <p class="sheet-desc" id="padDesc">理想原装手柄走车机蓝牙，连好之后，街机站就能直接用手柄玩。</p>
+      </header>
+      <div class="sheet-body">
+        <ol class="pad-steps">
+          <li class="pad-step">
+            <span class="pad-step-num">1</span>
+            <div class="pad-step-body">
+              <p class="pad-step-title">长按电源键 3 秒开机</p>
+              <p class="pad-step-desc">手柄白灯闪烁，说明正在等待配对。</p>
+            </div>
+          </li>
+          <li class="pad-step">
+            <span class="pad-step-num">2</span>
+            <div class="pad-step-body">
+              <p class="pad-step-title">车机蓝牙里搜索并连接</p>
+              <p class="pad-step-desc">打开车机蓝牙，搜索 <code>LI Wireless Controller</code>，点它连接。</p>
+            </div>
+          </li>
+          <li class="pad-step">
+            <span class="pad-step-num">3</span>
+            <div class="pad-step-body">
+              <p class="pad-step-title">手柄震动、白灯常亮</p>
+              <p class="pad-step-desc">连接成功会震一下，白灯常亮；配对完成后，下次开机可自动回连。</p>
+            </div>
+          </li>
+        </ol>
+        <p class="pad-note"><strong>连不上或频繁断连？</strong>开机的同时按住 <code>Select</code> + <code>Start</code> 3 秒重置配对，再重新搜索连接。</p>
+        <ul class="pad-tips">
+          <li>必须挂 P 档，行车时不要操作。</li>
+          <li>第三方站点偶尔打不开，直接换另一个备用网址。</li>
+        </ul>
+        <p class="pad-source">步骤整理自小红书笔记里的「说明书原版」手柄连接流程。</p>
+      </div>
+      <footer class="sheet-foot">
+        <button class="btn btn-primary btn-submit" type="button" data-close-pad>知道了</button>
+      </footer>
+    </section>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
     <svg class="ico toast-icon" aria-hidden="true"><use href="#i-star"/></svg>
     <span id="toastText"></span>
   </div>
 
-  <script src="app.js?v=20261227-4" defer></script>
+  <script src="app.js?v=20261227-5" defer></script>
 </body>
 </html>
