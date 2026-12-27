@@ -166,5 +166,29 @@
     "source": "user",
     "status": "published",
     "created_at": "2026-12-27T09:03:00+08:00"
+  },
+  {
+    "id": 24,
+    "name": "车机捏捏乐",
+    "intro": "解压捏捏：绒布玩偶、脆皮捏捏、冷藏变脆、DIY 淋蜡；支持单屏直接玩或双屏配对联动，需 WebGL 2。",
+    "url": "https://livis.shop/car-games/squishy/",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-pink",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T11:10:00+08:00"
+  },
+  {
+    "id": 25,
+    "name": "一刀爆汁",
+    "intro": "切水果解压小游戏，车机浏览器打开后点两下全屏，支持双人 90 秒对战。",
+    "url": "https://wzx4221660-collab.github.io/qieshuiguo/",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-lime",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T11:09:00+08:00"
   }
 ]
