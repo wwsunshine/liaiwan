@@ -4,7 +4,6 @@
 
 - **在线地址**：https://wwsunshine.github.io/liaiwan/
 - **上游原站**：https://wanhuier.app.workbuddy.host/?sharecode=BJA3S2AJA4 （原视频里用的入口是 `tinyurl.com/liaiwan2026`）
-- **原站作者**：多来米同学（页脚署名保留）
 
 ## 目录结构
 
@@ -112,7 +111,7 @@ python3 -m http.server 8000
 - 推送到 `main` 后自动构建发布，无需 Actions。
 - 如果以后买了自己域名：仓库 Settings → Pages → Custom domain 填域名并配置 CNAME 即可（同时更新 `app.js` 里的 `SITE_URL` 与 `data/games.json` 的 `url` 指向）。
 
-## 来源与致谢
+## 来源说明
 
-- 页面设计、文案、游戏数据来自「理爱玩 · 网页游戏分享站」原站（作者：多来米同学），本站为其 GitHub Pages 镜像，保留原作者署名。
+- 页面设计、文案、游戏数据来自「理爱玩 · 网页游戏分享站」原站，本站为其 GitHub Pages 镜像。
 - 游戏链接均由投稿者提供，点击后会跳转到第三方网站。
