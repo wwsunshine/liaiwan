@@ -1,0 +1,74 @@
+[
+  {
+    "id": 10,
+    "name": "贪吃的小理",
+    "intro": "玩法比贪食蛇还要简短，休闲的小游戏，放松解压。",
+    "url": "https://star-ring-snake-10983.app.workbuddy.host/?sharecode=OBTLBDADA5",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-peach",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-23T20:46:12.982557+08:00"
+  },
+  {
+    "id": 11,
+    "name": "2027新年氛围",
+    "intro": "放鞭炮、抽新年签，2027红红火火！",
+    "url": "https://tinyurl.com/2027-fireworks",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-blue",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-24T00:37:52.812852+08:00"
+  },
+  {
+    "id": 12,
+    "name": "锁车音效",
+    "intro": "理想工具箱，下载好玩的音效。",
+    "url": "https://livis.shop/",
+    "big_screen": false,
+    "icon": "generic",
+    "tone": "tone-yellow",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-24T00:42:17.269727+08:00"
+  },
+  {
+    "id": 13,
+    "name": "圣诞许愿墙",
+    "intro": "大家都来许个愿吧！",
+    "url": "https://christmas-wish-tree-21633.app.workbuddy.host/?sharecode=U5XM45J6LH&shareId=ce89c718fe39425fb83de9f9d2c6065f&platform=miniProgram&fromSource=workbuddy-mp-share-unknown&mpVersion=2.15.0",
+    "big_screen": false,
+    "icon": "generic",
+    "tone": "tone-blue",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-24T00:50:13.307999+08:00"
+  },
+  {
+    "id": 14,
+    "name": "愤怒的理子",
+    "intro": "超有才的理想车主创作出的超好玩的游戏！",
+    "url": "https://lizi.sparkstation.cn/",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-lime",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-24T00:54:16.720672+08:00"
+  },
+  {
+    "id": 15,
+    "name": "梦想坦克世界",
+    "intro": "由大D老师亲自手搓完成的坦克游戏！",
+    "url": "https://tank.divis.vip/",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-sky",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-27T03:57:13.545502+08:00"
+  }
+]

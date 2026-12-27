@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F5F7">
+  <title>理爱玩 · 网页游戏分享站</title>
+  <meta name="description" content="理爱玩是一个属于玩家的网页游戏分享站。免下载、点开就玩，支持投稿自己的网页小游戏，还能标注是否支持大连屏。">
+  <meta property="og:title" content="理爱玩 · 网页游戏分享站">
+  <meta property="og:description" content="好玩的网页小游戏，点开就能玩。也欢迎把你的游戏摆上来。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wwsunshine.github.io/liaiwan/">
+  <link rel="canonical" href="https://wwsunshine.github.io/liaiwan/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23047568'/%3E%3Cpath d='M25 17.5 45 32 25 46.5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="apple.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="m8 7 4-3.5L16 7"/><path d="M6 11.5V18a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.1 1.1"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.1-1.1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2c.8 5.5 4.5 9.2 10 10-5.5.8-9.2 4.5-10 10-.8-5.5-4.5-9.2-10-10 5.5-.8 9.2-4.5 10-10Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17"/><path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-2.8 3.5"/><path d="M6.2 6.8A16.8 16.8 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 5v5h-5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6.5 7l1 12.5h9L18 7"/><path d="M10 11v5M14 11v5"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="理爱玩 · 回到顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="10" fill="#047568"/>
+            <path d="M14.2 10.4 26 18l-11.8 7.6V10.4Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">理爱玩</span>
+          <span class="brand-sub">网页游戏分享站</span>
+        </span>
+      </a>
+      <button class="btn btn-ghost btn-share" id="shareSiteBtn" type="button" aria-label="分享理爱玩给朋友">
+        <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>
+        <span class="share-long">分享小站</span>
+        <span class="share-short">分享</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>今日营业中<span class="eyebrow-sep" aria-hidden="true">·</span>免下载，点开就玩</p>
+        <h1 class="hero-title" id="heroTitle">好玩的游戏，<br><span class="marker">点开就能玩。</span></h1>
+        <p class="hero-lead">这里收着大家自己做的网页小游戏。不用下载，不用安装，手机和大屏都能打开。遇到喜欢的，随手分享给朋友。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-open-submit>
+            <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>投稿我的游戏
+          </button>
+          <a class="btn btn-ghost btn-lg" href="#arcade">先逛一圈<svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        </div>
+        <p class="hero-stats">
+          <span><strong id="heroCount">—</strong> 款正在营业</span>
+          <span class="stat-dot" aria-hidden="true"></span>
+          <span><strong id="heroBigCount">—</strong> 款支持大连屏</span>
+        </p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-blob"></div>
+        <svg class="cabinet" viewBox="0 0 320 410">
+          <ellipse cx="160" cy="396" rx="122" ry="10" fill="#1B1814" opacity=".14"/>
+          <rect x="74" y="376" width="34" height="20" rx="6" fill="#1B1814"/>
+          <rect x="212" y="376" width="34" height="20" rx="6" fill="#1B1814"/>
+          <path d="M68 50 Q68 26 92 26 H228 Q252 26 252 50 V84 H266 Q281 84 281 99 V352 Q281 386 247 386 H73 Q39 386 39 352 V99 Q39 84 54 84 H68 Z" fill="#FF5A2F" stroke="#1B1814" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="88" y="40" width="144" height="36" rx="9" fill="#FFF8E8" stroke="#1B1814" stroke-width="4"/>
+          <text x="160" y="65" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="20" font-weight="900" fill="#1B1814">PLAY!</text>
+          <path d="M108 51c.4 2.6 1.9 4.1 4.5 4.5-2.6.4-4.1 1.9-4.5 4.5-.4-2.6-1.9-4.1-4.5-4.5 2.6-.4 4.1-1.9 4.5-4.5Z" fill="#FF5A2F"/>
+          <path d="M212 51c.4 2.6 1.9 4.1 4.5 4.5-2.6.4-4.1 1.9-4.5 4.5-.4-2.6-1.9-4.1-4.5-4.5 2.6-.4 4.1-1.9 4.5-4.5Z" fill="#FFD34E"/>
+          <rect x="56" y="94" width="208" height="150" rx="22" fill="#1B1814"/>
+          <rect x="68" y="106" width="184" height="122" rx="14" fill="#BBD9FF"/>
+          <path d="M206 110h30l-30 58Z" fill="#FFF8E8" opacity=".26"/>
+          <text x="80" y="123" font-family="Courier New, monospace" font-weight="700" font-size="9" fill="#1B1814">1UP</text>
+          <text x="80" y="133" font-family="Courier New, monospace" font-weight="700" font-size="9" fill="#1B1814">002048</text>
+          <text x="240" y="123" text-anchor="end" font-family="Courier New, monospace" font-weight="700" font-size="9" fill="#1B1814">HI 2048</text>
+          <g stroke="#1B1814" stroke-width="3.2">
+            <rect x="87" y="145" width="33" height="33" rx="8" fill="#FFF8E8"/>
+            <rect x="126" y="145" width="33" height="33" rx="8" fill="#FFD34E"/>
+            <rect x="165" y="145" width="33" height="33" rx="8" fill="#B8EC6B"/>
+            <rect x="204" y="145" width="33" height="33" rx="8" fill="#FF9A7B"/>
+          </g>
+          <g font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" fill="#1B1814" text-anchor="middle">
+            <text x="103.5" y="167.5">2</text>
+            <text x="142.5" y="167.5">0</text>
+            <text x="181.5" y="167.5">4</text>
+            <text x="220.5" y="167.5">8</text>
+          </g>
+          <text x="160" y="213" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="9" letter-spacing="2" fill="#1B1814">READY? PLAY!</text>
+          <path d="M46 246 H274 L288 291 Q291 306 276 306 H44 Q29 306 32 291 Z" fill="#FFD34E" stroke="#1B1814" stroke-width="5" stroke-linejoin="round"/>
+          <ellipse cx="112" cy="280" rx="21" ry="8.5" fill="#1B1814"/>
+          <rect x="106" y="234" width="12" height="46" rx="6" fill="#1B1814"/>
+          <circle cx="112" cy="228" r="18" fill="#FF8A68" stroke="#1B1814" stroke-width="5"/>
+          <circle cx="105.5" cy="221.5" r="4" fill="#FFF8E8"/>
+          <circle cx="188" cy="270" r="14" fill="#4A78FF" stroke="#1B1814" stroke-width="4.5"/>
+          <circle cx="183.5" cy="265.5" r="3.4" fill="#FFF8E8" opacity=".85"/>
+          <circle cx="226" cy="281" r="12.5" fill="#FFF8E8" stroke="#1B1814" stroke-width="4.5"/>
+          <circle cx="226" cy="281" r="4" fill="#FF5A2F" stroke="#1B1814" stroke-width="2.5"/>
+          <circle cx="154" cy="286" r="8" fill="#FF5A2F" stroke="#1B1814" stroke-width="4"/>
+          <rect x="100" y="324" width="120" height="36" rx="11" fill="#FFF8E8" stroke="#1B1814" stroke-width="4"/>
+          <text x="160" y="347" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="13" letter-spacing=".6" fill="#1B1814">FREE PLAY</text>
+          <circle cx="58" cy="344" r="5" fill="#FFF8E8" stroke="#1B1814" stroke-width="3"/>
+          <circle cx="262" cy="344" r="5" fill="#FFF8E8" stroke="#1B1814" stroke-width="3"/>
+        </svg>
+        <div class="sticker sticker-free"><strong>免下载</strong><span>NO DOWNLOAD</span></div>
+        <div class="sticker sticker-big"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg>支持大连屏</div>
+        <div class="sticker sticker-ticket"><span>今日份快乐</span><strong>+1</strong></div>
+        <svg class="doodle doodle-star" viewBox="0 0 40 40">
+          <path d="M20 2c2 11 7 16 18 18-11 2-16 7-18 18-2-11-7-16-18-18C13 18 18 13 20 2Z" fill="#E8B45D" stroke="#1B1814" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>
+        <svg class="doodle doodle-plus" viewBox="0 0 32 32">
+          <path d="M16 4v24M4 16h24" fill="none" stroke="#FFF8E8" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>免下载</span><b>✦</b><span>点开就玩</span><b>✦</b><span>支持大连屏</span><b>✦</b><span>欢迎投稿</span><b>✦</b><span>分享给朋友</span><b>✦</b><span>PLAY NOW</span><b>✦</b>
+          </div>
+          <div class="ticker-group">
+            <span>免下载</span><b>✦</b><span>点开就玩</span><b>✦</b><span>支持大连屏</span><b>✦</b><span>欢迎投稿</span><b>✦</b><span>分享给朋友</span><b>✦</b><span>PLAY NOW</span><b>✦</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="arcade container" id="arcade" aria-labelledby="arcadeTitle">
+      <div class="section-head">
+        <div class="section-heading">
+          <p class="kicker">THE ARCADE</p>
+          <h2 id="arcadeTitle">游戏厅<span class="count-badge" id="resultCount" aria-live="polite">加载中</span></h2>
+        </div>
+        <p class="section-note">都是大家分享的网页小游戏，<br>点名字或网址就能直接开玩。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="ico search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="searchInput" type="search" placeholder="搜游戏名、玩法或网址" aria-label="搜索游戏" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="40">
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <div class="filters" role="group" aria-label="按条件筛选游戏">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">全部<span class="chip-count" id="filterAllCount">…</span></button>
+          <button class="chip" type="button" data-filter="bigscreen" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg>支持大连屏<span class="chip-count" id="filterBigCount">…</span></button>
+        </div>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+
+      <div class="empty" id="emptyState" hidden>
+        <svg class="empty-art" viewBox="0 0 112 104" aria-hidden="true">
+          <circle cx="64" cy="48" r="31" fill="#FFF8E8" stroke="#1B1814" stroke-width="5"/>
+          <circle cx="64" cy="48" r="20" fill="#FFD34E" stroke="#1B1814" stroke-width="3.5"/>
+          <circle cx="57" cy="45" r="3" fill="#1B1814"/>
+          <circle cx="71" cy="45" r="3" fill="#1B1814"/>
+          <path d="M59 57c3-4 7-4 10 0" fill="none" stroke="#1B1814" stroke-width="3.2" stroke-linecap="round" transform="rotate(180 64 55)"/>
+          <path d="M87 72 105 92" fill="none" stroke="#1B1814" stroke-width="10" stroke-linecap="round"/>
+          <path d="M87 72 105 92" fill="none" stroke="#FF5A2F" stroke-width="5" stroke-linecap="round"/>
+          <path d="M22 18c1.2 6.2 4 9 10.2 10.2-6.2 1.2-9 4-10.2 10.2-1.2-6.2-4-9-10.2-10.2C18 27 20.8 24.2 22 18Z" fill="#B8EC6B" stroke="#1B1814" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M92 14v12M86 20h12" fill="none" stroke="#1B1814" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <h3 id="emptyTitle">没找到符合条件的游戏</h3>
+        <p id="emptyDesc">换个关键词，或者看看全部游戏。也可以把你的游戏放上来，让它成为这里的第一个。</p>
+        <button class="btn btn-primary" id="emptyAction" type="button">查看全部游戏</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="access-note" id="accessNote" aria-labelledby="accessNoteTitle">
+        <div class="access-note-head">
+          <p class="access-kicker">HOW TO ACCESS</p>
+          <h2 id="accessNoteTitle">访问说明</h2>
+        </div>
+        <ul class="access-list">
+          <li>
+            <span class="access-num" aria-hidden="true">01</span>
+            <p><strong>直接打开本站地址就行</strong>本站是「理爱玩」的 GitHub 镜像，地址 <code>wwsunshine.github.io/liaiwan</code>，打开就能逛，不用再输 sharecode 或短链。</p>
+          </li>
+          <li>
+            <span class="access-num" aria-hidden="true">02</span>
+            <p><strong>推荐手机或电脑浏览器</strong>微信里如果打不开，点右上角「···」选择「在浏览器打开」，也可以把页面添加到主屏幕。</p>
+          </li>
+          <li>
+            <span class="access-num" aria-hidden="true">03</span>
+            <p><strong>逛游戏厅不用登录</strong>点游戏名称、网址或「开玩」会跳转到第三方页面；投稿会跳到 GitHub 新建 Issue，需要登录 GitHub；管理后台在页面最底部，凭 GitHub 管理令牌进入。</p>
+          </li>
+        </ul>
+      </section>
+      <div class="footer-card">
+        <div class="footer-copy">
+          <p class="footer-kicker">MAKE · SHARE · PLAY</p>
+          <h2 class="footer-title">你也有个小游戏？<br>摆上来，让大家都爱玩。</h2>
+          <p class="footer-sub">填三个信息提交投稿，站长在 GitHub 确认后上架。支持大连屏的游戏，还会拿到一枚专属小标识。</p>
+        </div>
+        <button class="btn btn-primary btn-lg footer-cta" type="button" data-open-submit>
+          <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>投稿我的游戏
+        </button>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 多来米同学制作 · 理想玩家的分享站 · GitHub 镜像：wwsunshine</span>
+        <span class="footer-meta">
+          <span>游戏链接由投稿者提供，打开后将前往第三方网站</span>
+          <button class="admin-entry" id="openAdminBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>管理后台</button>
+        </span>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-dock" aria-label="快捷操作">
+    <a class="dock-item is-active" href="#arcade">
+      <svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>游戏厅
+    </a>
+    <button class="dock-item dock-cta" type="button" data-open-submit>
+      <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>投稿游戏
+    </button>
+  </nav>
+  <div class="modal-backdrop" id="submitModal" hidden>
+    <div class="modal-scrim" data-close-modal></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetDesc">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <header class="sheet-head">
+        <div class="sheet-topline">
+          <span class="sheet-kicker"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>NEW GAME · 新游上架</span>
+          <button class="icon-btn sheet-close" type="button" data-close-modal aria-label="关闭投稿表单">
+            <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <h2 class="sheet-title" id="sheetTitle">把你的游戏，摆上货架。</h2>
+        <p class="sheet-desc" id="sheetDesc">填好下面三项，点「提交投稿」会打开 GitHub 新建 Issue 页面（需登录 GitHub）；站长确认后就会出现在游戏厅。提交前请确认网址可以正常打开。</p>
+      </header>
+
+      <form class="sheet-form" id="submitForm" novalidate>
+        <div class="sheet-body">
+          <div class="field" data-field="name">
+            <div class="field-label-row">
+              <label class="field-label" for="gameName">游戏名称 <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-count" id="gameNameCount">0 / 20</span>
+            </div>
+            <input class="field-input" id="gameName" name="name" type="text" maxlength="20" placeholder="比如：小恐龙快跑" autocomplete="off" aria-required="true" aria-describedby="gameNameHint gameNameError">
+            <p class="field-hint" id="gameNameHint">起个让人一眼记住的名字，最多 20 个字。</p>
+            <p class="field-error" id="gameNameError" role="alert"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field" data-field="intro">
+            <div class="field-label-row">
+              <label class="field-label" for="gameIntro">简单介绍 <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-count" id="gameIntroCount">0 / 100</span>
+            </div>
+            <textarea class="field-textarea" id="gameIntro" name="intro" rows="3" maxlength="100" placeholder="说说怎么玩、有什么亮点，一两句话就够。" aria-required="true" aria-describedby="gameIntroHint gameIntroError"></textarea>
+            <p class="field-hint" id="gameIntroHint">告诉大家怎么玩、有什么亮点，会显示在游戏卡片上。</p>
+            <p class="field-error" id="gameIntroError" role="alert"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <div class="field" data-field="url">
+            <div class="field-label-row">
+              <label class="field-label" for="gameUrl">游戏网址 <span class="req" aria-hidden="true">*</span></label>
+            </div>
+            <input class="field-input" id="gameUrl" name="url" type="url" inputmode="url" placeholder="https://my-game.com" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-required="true" aria-describedby="gameUrlHint gameUrlError">
+            <p class="field-hint" id="gameUrlHint">支持 http:// 或 https:// 链接；忘记写协议会自动补全 https://。</p>
+            <p class="field-error" id="gameUrlError" role="alert"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <label class="check-card" id="bigScreenCard" for="bigScreen">
+            <input class="check-native" type="checkbox" id="bigScreen" name="bigScreen" aria-describedby="bigScreenDesc">
+            <span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+            <span class="check-text">
+              <span class="check-title">是否支持在大连屏上使用</span>
+              <span class="check-desc" id="bigScreenDesc">勾选表示支持；卡片会带上「支持大连屏」标识，方便大家在大屏场景里找到它。</span>
+            </span>
+          </label>
+        </div>
+
+        <footer class="sheet-foot">
+          <button class="btn btn-ghost btn-cancel" type="button" data-close-modal>再想想</button>
+          <button class="btn btn-primary btn-submit" id="submitBtn" type="submit">
+            <span id="submitLabel">提交投稿</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="modal-scrim" data-admin-close></div>
+    <section class="sheet admin-sheet" role="dialog" aria-modal="true" aria-labelledby="adminHeading">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="admin-shell">
+        <header class="admin-head">
+          <div class="admin-head-top">
+            <span class="sheet-kicker sheet-kicker--admin"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>ADMIN · 管理后台</span>
+            <button class="icon-btn" type="button" data-admin-close aria-label="关闭管理后台"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <h2 class="sheet-title" id="adminHeading">店主，欢迎回来。</h2>
+          <p class="sheet-desc" id="adminSubtitle">输入 GitHub 管理令牌，管理游戏厅里的全部投稿。</p>
+        </header>
+        <div class="admin-body">
+          <div class="admin-view" id="adminLoginView">
+            <form class="admin-login-form" id="adminLoginForm" novalidate>
+              <div class="field" id="adminPassField">
+                <div class="field-label-row">
+                  <label class="field-label" for="adminPasscode">GitHub 管理令牌</label>
+                  <span class="field-count">不保存在浏览器</span>
+                </div>
+                <div class="password-wrap">
+                  <input class="field-input password-input" id="adminPasscode" name="adminPasscode" type="password" maxlength="256" placeholder="github_pat_… 或 ghp_…" autocomplete="off" spellcheck="false" aria-describedby="adminLoginHint adminLoginError">
+                  <button class="password-toggle" id="adminPassToggle" type="button" aria-label="显示令牌" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg></button>
+                </div>
+                <p class="field-hint" id="adminLoginHint">令牌只保存在本页内存，关闭后台即退出；建议用只授权本仓库 Contents 读写的 Fine-grained token。</p>
+                <p class="field-error" id="adminLoginError" role="alert"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <button class="btn btn-primary btn-admin-login" id="adminLoginBtn" type="submit"><span id="adminLoginLabel">进入管理后台</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </form>
+          </div>
+          <div class="admin-view" id="adminPanelView" tabindex="-1" hidden>
+            <div class="admin-stats" aria-label="投稿统计">
+              <div class="admin-stat"><span>全部游戏</span><strong id="adminStatTotal">0</strong></div>
+              <div class="admin-stat admin-stat-live"><span>已上架</span><strong id="adminStatPublished">0</strong></div>
+              <div class="admin-stat admin-stat-hidden"><span>已下架</span><strong id="adminStatHidden">0</strong></div>
+              <div class="admin-stat"><span>玩家投稿</span><strong id="adminStatUser">0</strong></div>
+            </div>
+
+            <div class="admin-toolbar">
+              <p class="admin-tip"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>下架后游戏厅不再展示，可以随时重新上架；删除后无法恢复。</p>
+            </div>
+
+
+            <div class="admin-list" id="adminGameList"></div>
+            <div class="admin-list-empty" id="adminListEmpty" hidden>还没有任何游戏。</div>
+          </div>
+        </div>
+        <footer class="admin-foot">
+          <p class="admin-foot-note" id="adminFootNote">只有持有本仓库写权限令牌的人，才能下架或删除游戏。</p>
+          <div class="admin-foot-actions">
+            <button class="btn btn-ghost btn-admin-lock" id="adminLockBtn" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>退出并锁定</button>
+            <button class="btn btn-primary btn-admin-done" id="adminDoneBtn" type="button" data-admin-close>完成</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="ico toast-icon" aria-hidden="true"><use href="#i-star"/></svg>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

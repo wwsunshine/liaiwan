@@ -1,0 +1,19 @@
+{
+  "name": "理爱玩 · 网页游戏分享站",
+  "short_name": "理爱玩",
+  "description": "一个属于玩家的网页游戏分享站。免下载、点开就玩，欢迎投稿自己的小游戏。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
