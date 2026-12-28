@@ -296,5 +296,30 @@
     "source": "user",
     "status": "published",
     "created_at": "2026-12-27T12:16:00+08:00"
+  },
+  {
+    "id": 34,
+    "name": "小游戏游乐场",
+    "intro": "理想车主自制小游戏合集：风谷对决、怪事 TV、末路狂飙、理想消消乐、午夜台球等十余款，部分支持单屏与双屏联动。",
+    "url": "https://game.divis.vip/",
+    "big_screen": true,
+    "category": "platform",
+    "icon": "generic",
+    "tone": "tone-sky",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-28T17:58:00+08:00"
+  },
+  {
+    "id": 35,
+    "name": "王牌同学 · 云端突击队",
+    "intro": "卡通飞行射击：选一位机师和座机，拖动飞行自动开火，三片空域六大首领，过关补满血量与复活次数，支持全屏。",
+    "url": "https://zhangjj0220.github.io/snow/ace/?v=2",
+    "big_screen": true,
+    "icon": "generic",
+    "tone": "tone-peach",
+    "source": "user",
+    "status": "published",
+    "created_at": "2026-12-28T17:59:00+08:00"
   }
 ]
