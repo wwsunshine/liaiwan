@@ -119,5 +119,5 @@ python3 -m http.server 8000
 
 ## 平台分类与手柄连接说明（2026-12-27 新增）
 
-- 「平台」分类（`category: "platform"`）现有 11 个站点：理想车主工具箱、爱玩空间、小游戏游乐场（游戏大厅 https://game.divis.vip/），以及从小红书笔记《免费街机游戏网址大全》收录的 8 个怀旧街机/模拟器站（畅玩空间、小霸王其乐无穷、ClassicJoy、WePlayRetro、OldGame 老游戏在线、Return8090、ClassicEmu、Rec0m88，id 26–33）。
+- 「平台」分类（`category: "platform"`）现有 11 个站点：理想车主工具箱、爱玩空间、小游戏游乐场（游戏大厅 https://game.divis.vip/ ，已镜像加速：https://wwsunshine.github.io/ligames-playground/ ），以及从小红书笔记《免费街机游戏网址大全》收录的 8 个怀旧街机/模拟器站（畅玩空间、小霸王其乐无穷、ClassicJoy、WePlayRetro、OldGame 老游戏在线、Return8090、ClassicEmu、Rec0m88，id 26–33）。
 - 页面新增「手柄怎么连」入口：游戏厅工具栏右侧的按钮 + 游戏列表上方的提示条（点 × 可关闭并记住）。点开是手柄 3 步连接说明、Select+Start 重置配对和 P 档安全提示。
