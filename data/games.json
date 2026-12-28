@@ -300,8 +300,8 @@
   {
     "id": 34,
     "name": "小游戏游乐场",
-    "intro": "理想车主自制小游戏合集：风谷对决、怪事 TV、末路狂飙、理想消消乐、午夜台球等十余款，部分支持单屏与双屏联动。",
-    "url": "https://game.divis.vip/",
+    "intro": "理想车主自制小游戏合集：风谷对决、怪事 TV、末路狂飙、理想消消乐、午夜台球等 23 款，部分支持单屏与双屏联动（GitHub 镜像加速版）。",
+    "url": "https://wwsunshine.github.io/ligames-playground/",
     "big_screen": true,
     "category": "platform",
     "icon": "generic",
